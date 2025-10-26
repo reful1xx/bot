@@ -98,8 +98,11 @@ def admin_reply(message):
 
 
 print("✅ Бот запущений...")
-@bot.message_handler(func=lambda m: True)
-def debug(message):
-    print("Chat ID:", message.chat.id)
-    print("Thread ID:", message.message_thread_id)
+@bot.message_handler(commands=['threadid'])
+def thread_id_check(message):
+    if message.message_thread_id:
+        bot.reply_to(message, f"🧩 ID цієї гілки: {message.message_thread_id}", parse_mode="Markdown")
+    else:
+        bot.reply_to(message, "⚠️ Ця гілка не є форумною (немає thread_id).")
+
 bot.polling(non_stop=True)
